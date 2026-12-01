@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThreatScope — Cyber Threat Intelligence & SOC Analysis Platform</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">🛡️ Threat<span>Scope</span></div>
+  <nav>
+    <button class="navbtn active" data-tab="dashboard">Dashboard</button>
+    <button class="navbtn" data-tab="recon">Recon Engine</button>
+    <button class="navbtn" data-tab="cve">CVE Intelligence</button>
+    <button class="navbtn" data-tab="siem">SIEM Log Analyzer</button>
+  </nav>
+</header>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="tab-dashboard" class="tab active">
+    <div class="hero">
+      <h1>Cyber Threat Intelligence &amp; <em>SOC Analysis Platform</em></h1>
+      <p>Live domain recon, real vulnerability intelligence from the National Vulnerability Database, and an automated SIEM log analyzer that detects attacks from raw server logs — in one platform.</p>
+      <p class="byline">A BCA Project by <strong>Rahul Kumar Singh</strong> · Roll No. 202410101390014 · BCA 5th Semester<br>Shri Ramswaroop Memorial University (SRMU), Lucknow · Academic Session 2026–2027</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>🌐 Recon Engine</h3><p>Live DNS, WHOIS/RDAP, IP geolocation and hosting intelligence for any domain or IP.</p><button onclick="goTab('recon')">Launch Recon →</button></div>
+      <div class="card"><h3>🚨 CVE Intelligence</h3><p>Search and browse real, live vulnerabilities from the official NVD database with CVSS scores.</p><button onclick="goTab('cve')">Explore CVEs →</button></div>
+      <div class="card"><h3>📊 SIEM Log Analyzer</h3><p>Upload a server log — ThreatScope auto-detects brute force, scanning, SQL injection and XSS attempts.</p><button onclick="goTab('siem')">Analyze Logs →</button></div>
+    </div>
+    <div class="panel">
+      <h2>Platform Status</h2>
+      <p id="health">Checking server…</p>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>Live Modules</span></div>
+        <div class="stat"><b>3</b><span>Real Security APIs</span></div>
+        <div class="stat"><b>6+</b><span>Attack Patterns Detected</span></div>
+        <div class="stat"><b>24/7</b><span>Threat Monitoring Concept</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECON -->
+  <section id="tab-recon" class="tab">
+    <h1>🌐 Domain &amp; IP <em>Recon Engine</em></h1>
+    <p class="sub">Reconnaissance is phase 1 of ethical hacking. Enter a domain or IP — results are pulled live.</p>
+    <div class="row"><input id="reconInput" placeholder="e.g. google.com or 8.8.8.8" value="google.com"><button class="primary" id="reconBtn">Run Recon</button></div>
+    <p id="reconStatus" class="status"></p>
+    <div id="reconResult"></div>
+  </section>
+
+  <!-- CVE -->
+  <section id="tab-cve" class="tab">
+    <h1>🚨 CVE <em>Vulnerability Intelligence</em></h1>
+    <p class="sub">Live data from the official NVD (National Vulnerability Database, USA). Leave blank for the latest CVEs, or search a product.</p>
+    <div class="row"><input id="cveInput" placeholder="Search e.g. windows, apache, android, openssl"><button class="primary" id="cveBtn">Search CVEs</button></div>
+    <p id="cveStatus" class="status"></p>
+    <div id="cveBars"></div>
+    <div id="cveResult"></div>
+  </section>
+
+  <!-- SIEM -->
+  <section id="tab-siem" class="tab">
+    <h1>📊 SIEM <em>Log Analyzer</em></h1>
+    <p class="sub">Upload an Apache / Nginx / SSH-style log file, or use the built-in sample attack log. ThreatScope parses every line and hunts for attacks.</p>
+    <div class="row">
+      <input type="file" id="logFile" accept=".log,.txt">
+      <button class="primary" id="sampleBtn">Load Sample Attack Log</button>
+      <button id="analyzeBtn">Analyze Pasted Log</button>
+    </div>
+    <textarea id="logText" rows="7" placeholder="…or paste log lines here, then click Analyze Pasted Log"></textarea>
+    <p id="siemStatus" class="status"></p>
+    <div id="siemResult"></div>
+  </section>
+</main>
+
+<footer>ThreatScope · Built for educational purposes — recon and analysis of public data and your own logs only. · Rahul Kumar Singh, SRMU Lucknow</footer>
+<script src="/app.js"></script>
+</body>
+</html>

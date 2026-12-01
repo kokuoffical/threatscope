@@ -1,0 +1,1 @@
+{"description":"ThreatScope — Cyber Threat Intelligence & SOC Analysis Platform. Live domain/IP recon, NVD CVE intelligence, and a SIEM log analyzer. A BCA project by Rahul Kumar Singh, SRMU Lucknow.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"threatscope","scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
